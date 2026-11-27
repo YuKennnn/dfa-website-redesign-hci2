@@ -12,45 +12,33 @@
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
 
-  <!-- Top Utility & Accessibility Bar -->
-  <div class="utility-bar">
-    <div class="container utility-bar__inner">
-      <div class="utility-bar__left">
-        <a href="https://www.gov.ph/" class="govph-badge" target="_blank" rel="noopener noreferrer">GOVPH</a>
-        <span class="pst-clock">Philippine Standard Time: <strong id="pst-clock-time">Thursday, November 26, 2026, 7:20 PM PHT</strong></span>
-      </div>
-      <div class="a11y-controls" role="group" aria-label="Accessibility display settings">
-        <span class="a11y-label">Text Size:</span>
-        <button type="button" class="a11y-btn" data-text-scale="sm" aria-pressed="false" aria-label="Smaller text size">A-</button>
-        <button type="button" class="a11y-btn" data-text-scale="md" aria-pressed="true" aria-label="Default text size">Default</button>
-        <button type="button" class="a11y-btn" data-text-scale="lg" aria-pressed="false" aria-label="Larger text size">A+</button>
-        <button type="button" class="a11y-btn" id="toggle-high-contrast" aria-pressed="false">High Contrast</button>
-      </div>
+  <!-- Slim Official Government Strip (Non-Sticky, Single Line) -->
+  <div class="gov-strip">
+    <div class="container gov-strip__inner">
+      <a href="https://www.gov.ph/" class="govph-badge" target="_blank" rel="noopener noreferrer">GOVPH</a>
+      <span class="pst-clock"><span class="pst-clock__label">Philippine Standard Time: </span><strong id="pst-clock-time">Friday, November 27, 2026, 10:45 AM PHT</strong></span>
     </div>
   </div>
 
-  <!-- Consistent Agency Masthead -->
-  <header class="site-header">
-    <div class="container site-header__brand-row">
+  <!-- Sticky Top Primary Navbar (Unified Single Row + Native Popover Menu & Accessibility Settings) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
       <a href="index.html" class="brand-link">
-        <img src="assets/dfa-official-seal.png" alt="Official Seal of the Department of Foreign Affairs, Republic of the Philippines" class="brand-seal" width="68" height="68" decoding="async" fetchpriority="high">
+        <img src="assets/dfa-official-seal.png" alt="Official Seal of the Department of Foreign Affairs, Republic of the Philippines" class="brand-seal" width="48" height="48" decoding="async" fetchpriority="high">
         <span class="brand-text">
-          <span class="brand-text__republic">Republic of the Philippines</span>
-          <span class="brand-text__agency">Department of Foreign Affairs</span>
-          <span class="brand-text__sub">Office of Consular Affairs | Online Passport Appointment System</span>
+          <span class="brand-text__agency"><span class="brand-text__agency-full">Department of Foreign Affairs</span><span class="brand-text__agency-short">DFA</span></span>
+          <span class="brand-text__sub"><span class="brand-text__sub-full">Passport Appointment Portal</span><span class="brand-text__sub-short">Passport Portal</span></span>
         </span>
       </a>
-    </div>
 
-    <div class="primary-nav-wrap">
-      <div class="container primary-nav-bar">
-        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          Menu
-        </button>
+      <div class="header-nav-group">
+        <nav class="site-nav" aria-label="Primary">
+          <button type="button" id="site-menu-btn" class="menu-button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <span class="menu-button__label">Menu</span>
+          </button>
 
-        <nav aria-label="Primary">
-          <ul id="primary-nav-list" class="primary-nav__list">
+          <ul id="site-menu" class="site-menu" popover="auto">
             <li><a href="index.html" class="primary-nav__link">Home</a></li>
             <li><a href="calendar.html" class="primary-nav__link">Book Appointment</a></li>
             <li><a href="payment.html" class="primary-nav__link" aria-current="page">Payment Guide</a></li>
@@ -59,10 +47,36 @@
           </ul>
         </nav>
 
-        <button type="button" class="nav-quick-cta" data-open-help>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          Help and FAQ
-        </button>
+        <div class="header-actions">
+          <button type="button" id="a11y-trigger-btn" class="a11y-trigger-btn" popovertarget="a11y-popover" popovertargetaction="toggle" aria-controls="a11y-popover" aria-expanded="false" aria-label="Accessibility settings" title="Accessibility settings">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+
+          <div id="a11y-popover" class="a11y-popover" popover="auto" role="group" aria-label="Accessibility display settings">
+            <p class="a11y-popover__title">Accessibility Display Settings</p>
+            <div class="a11y-popover__section">
+              <span class="a11y-popover__label">Text Size</span>
+              <div class="a11y-scale-row">
+                <button type="button" class="a11y-btn" data-text-scale="sm" aria-pressed="false" aria-label="Smaller text size">A-</button>
+                <button type="button" class="a11y-btn" data-text-scale="md" aria-pressed="true" aria-label="Default text size">Default</button>
+                <button type="button" class="a11y-btn" data-text-scale="lg" aria-pressed="false" aria-label="Larger text size">A+</button>
+              </div>
+            </div>
+            <div class="a11y-popover__section">
+              <span class="a11y-popover__label">Color Contrast</span>
+              <button type="button" class="a11y-btn" id="toggle-high-contrast" aria-pressed="false">High Contrast Mode</button>
+            </div>
+            <p class="a11y-popover__note">Also supports browser zoom and operating system text scaling.</p>
+          </div>
+
+          <button type="button" class="nav-quick-cta" data-open-help aria-label="Open Help, FAQ, and Live Chat">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Help<span class="nav-quick-cta__full"> &amp; Live Chat</span></span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -93,27 +107,27 @@
             <tbody>
               <tr>
                 <th scope="row">Regular Processing</th>
-                <td><strong>PHP 950.00</strong></td>
-                <td>10 to 12 working days</td>
-                <td>Standard fee for New Adult, Renewal, and Minor applications at all Consular Offices.</td>
+                <td data-label="Official DFA Fee"><strong>PHP 950.00</strong></td>
+                <td data-label="Processing Time">10 to 12 working days</td>
+                <td data-label="Notes for Applicants">Standard fee for New Adult, Renewal, and Minor applications at all Consular Offices.</td>
               </tr>
               <tr>
                 <th scope="row">Expedite Processing</th>
-                <td><strong>PHP 1,200.00</strong></td>
-                <td>5 to 7 working days</td>
-                <td>Faster release option for urgent travel or employment needs.</td>
+                <td data-label="Official DFA Fee"><strong>PHP 1,200.00</strong></td>
+                <td data-label="Processing Time">5 to 7 working days</td>
+                <td data-label="Notes for Applicants">Faster release option for urgent travel or employment needs.</td>
               </tr>
               <tr>
                 <th scope="row">Courier Delivery (Optional)</th>
-                <td><strong>PHP 150.00</strong></td>
-                <td>Adds 3 to 7 working days</td>
-                <td>Optional door-to-door delivery; pick-up at the Consular Office is recommended for urgent travel.</td>
+                <td data-label="Official DFA Fee"><strong>PHP 150.00</strong></td>
+                <td data-label="Processing Time">Adds 3 to 7 working days</td>
+                <td data-label="Notes for Applicants">Optional door-to-door delivery; pick-up at the Consular Office is recommended for urgent travel.</td>
               </tr>
               <tr>
                 <th scope="row">Partner Convenience Fee</th>
-                <td><strong>PHP 50.00</strong></td>
-                <td>Paid at checkout</td>
-                <td>Charged directly by accredited e-wallet, bank, or over-the-counter payment centers.</td>
+                <td data-label="Official DFA Fee"><strong>PHP 50.00</strong></td>
+                <td data-label="Processing Time">Paid at checkout</td>
+                <td data-label="Notes for Applicants">Charged directly by accredited e-wallet, bank, or over-the-counter payment centers.</td>
               </tr>
             </tbody>
           </table>
@@ -255,12 +269,7 @@
     </div>
   </footer>
 
-  <!-- Floating Help Button & Dialog -->
-  <button type="button" class="floating-help-btn" data-open-help>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Need Help? FAQ &amp; Live Chat
-  </button>
-
+  <!-- Native <dialog> Help & Live Chat Drawer (Triggered from Sticky Top Navbar) -->
   <dialog id="help-dialog" class="civic-dialog" closedby="any" aria-labelledby="help-dialog-title">
     <div class="dialog-head">
       <h2 id="help-dialog-title">DFA Help Center, FAQs, and Live Chat</h2>

@@ -1,31 +1,55 @@
 /* ==========================================================================
    Shared Accessible Utilities for DFA Redesigned Prototype
-   - Live Philippine Standard Time (RA 10535)
-   - Accessibility Toolbar (Text Size A-/Default/A+ & High Contrast)
-   - Mobile Navigation Disclosure
+   - Live Philippine Standard Time (RA 10535, compact on small phones)
+   - Feature-Detected Popover Polyfill (Android WebView / legacy fallback)
+   - Adaptive ResizeObserver Top Navbar (modern-web-guidance: navbar)
+   - Accessibility Display Settings Popover (Text Size & High Contrast)
    - Native <dialog> Help, FAQ & Mock Live Chat Drawer
    - Accessible Error Announcement (:user-invalid <-> aria-invalid sync)
    ========================================================================== */
 
 (() => {
+  // 0. Feature-detect native Popover API; load polyfill ONLY when missing
+  if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
+    document.head.append(s);
+  }
+
   // 1. Live Philippine Standard Time Clock (Asia/Manila)
   const clockEl = document.getElementById("pst-clock-time");
+  const compactMedia = window.matchMedia("(max-width: 36rem)");
   const updateClock = () => {
     if (!clockEl) return;
     const now = new Date();
-    const formatted = new Intl.DateTimeFormat("en-PH", {
-      timeZone: "Asia/Manila",
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      hour12: true,
-    }).format(now);
+    const formatted = new Intl.DateTimeFormat(
+      "en-PH",
+      compactMedia.matches
+        ? {
+            timeZone: "Asia/Manila",
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          }
+        : {
+            timeZone: "Asia/Manila",
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          }
+    ).format(now);
     clockEl.textContent = `${formatted} PHT`;
   };
   updateClock();
+  compactMedia.addEventListener("change", updateClock);
   setInterval(updateClock, 30000);
 
   // 2. Shared Polite Live Region for Accessible Status Announcements
@@ -42,7 +66,88 @@
     }, 60);
   };
 
-  // 3. Accessibility Bar: Text Size (applied on body so :root OS scale stays intact)
+  // 3. Adaptive Top Navbar (modern-web-guidance: navbar ResizeObserver pattern)
+  const siteHeader = document.getElementById("site-header");
+  const headerInner = siteHeader?.querySelector(".header-inner");
+  const siteMenu = document.getElementById("site-menu");
+  const menuBtn = document.getElementById("site-menu-btn");
+  let lastCollapsedWidth = 0;
+
+  const syncNavbarLayout = (force = false) => {
+    if (!siteHeader || !headerInner || !siteMenu) return;
+    const isCurrentlyWide = siteHeader.classList.contains("is-wide");
+    const currentWidth = siteHeader.clientWidth;
+
+    // While collapsed, only re-measure when width grew (or forced by text-scale change)
+    if (!force && !isCurrentlyWide && currentWidth <= lastCollapsedWidth) {
+      return;
+    }
+
+    const wasPopoverOpen =
+      siteMenu.hasAttribute("popover") &&
+      (siteMenu.matches(":popover-open") || siteMenu.classList.contains(":popover-open"));
+
+    siteHeader.classList.add("is-measuring");
+    siteMenu.removeAttribute("popover");
+    siteHeader.classList.add("is-wide");
+
+    const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 2;
+
+    if (fitsInline) {
+      siteHeader.classList.add("is-wide");
+      siteMenu.removeAttribute("popover");
+      menuBtn?.setAttribute("aria-expanded", "false");
+    } else {
+      siteHeader.classList.remove("is-wide");
+      siteMenu.setAttribute("popover", "auto");
+      lastCollapsedWidth = currentWidth;
+      if (wasPopoverOpen && typeof siteMenu.showPopover === "function") {
+        try {
+          siteMenu.showPopover();
+        } catch {}
+      }
+    }
+
+    requestAnimationFrame(() => {
+      siteHeader.classList.remove("is-measuring");
+    });
+  };
+
+  if (siteHeader && headerInner && siteMenu) {
+    syncNavbarLayout(true);
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => syncNavbarLayout(false));
+      ro.observe(siteHeader);
+      ro.observe(siteMenu);
+    } else {
+      window.addEventListener("resize", () => syncNavbarLayout(true));
+    }
+
+    // Keep aria-expanded synced with native popover toggle events
+    siteMenu.addEventListener("toggle", (e) => {
+      menuBtn?.setAttribute("aria-expanded", String(e.newState === "open"));
+    });
+
+    // Close popover cleanly when clicking an in-page anchor link on mobile
+    siteMenu.querySelectorAll("a[href^='#']").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (siteMenu.hasAttribute("popover") && typeof siteMenu.hidePopover === "function") {
+          try { siteMenu.hidePopover(); } catch {}
+        }
+      });
+    });
+  }
+
+  // Sync aria-expanded for Accessibility Settings popover
+  const a11yPopover = document.getElementById("a11y-popover");
+  const a11yTrigger = document.getElementById("a11y-trigger-btn");
+  if (a11yPopover && a11yTrigger) {
+    a11yPopover.addEventListener("toggle", (e) => {
+      a11yTrigger.setAttribute("aria-expanded", String(e.newState === "open"));
+    });
+  }
+
+  // 4. Accessibility Display Settings: Text Size (on body to preserve :root OS scale)
   const scaleButtons = document.querySelectorAll("[data-text-scale]");
   const applyScale = (scale, announce = false) => {
     document.body.classList.remove("text-scale-sm", "text-scale-lg");
@@ -52,6 +157,7 @@
       btn.setAttribute("aria-pressed", String(btn.dataset.textScale === scale));
     });
     try { localStorage.setItem("dfa_text_scale", scale); } catch {}
+    syncNavbarLayout(true);
     if (announce) {
       const labels = { sm: "Smaller text enabled", md: "Default text size enabled", lg: "Larger text enabled" };
       window.dfaAnnounce(labels[scale] || "Text size updated");
@@ -67,7 +173,7 @@
     btn.addEventListener("click", () => applyScale(btn.dataset.textScale, true));
   });
 
-  // 4. Accessibility Bar: High Contrast Mode
+  // 5. Accessibility Display Settings: High Contrast Mode
   const hcBtn = document.getElementById("toggle-high-contrast");
   const applyContrast = (enabled, announce = false) => {
     document.body.classList.toggle("high-contrast", enabled);
@@ -86,17 +192,6 @@
   if (hcBtn) {
     hcBtn.addEventListener("click", () => {
       applyContrast(!document.body.classList.contains("high-contrast"), true);
-    });
-  }
-
-  // 5. Mobile Navigation Toggle
-  const menuBtn = document.getElementById("mobile-menu-toggle");
-  const navList = document.getElementById("primary-nav-list");
-  if (menuBtn && navList) {
-    menuBtn.addEventListener("click", () => {
-      const expanded = menuBtn.getAttribute("aria-expanded") === "true";
-      menuBtn.setAttribute("aria-expanded", String(!expanded));
-      navList.classList.toggle("is-open", !expanded);
     });
   }
 
@@ -119,7 +214,7 @@
     });
   }
 
-  // Mock Live Chat Response Handler (IME-safe Enter & accessible announcements)
+  // Mock Live Chat Response Handler
   const chatForm = document.getElementById("help-chat-form");
   const chatInput = document.getElementById("help-chat-input");
   const chatLog = document.getElementById("help-chat-log");
@@ -162,7 +257,6 @@
   }
 
   // 7. Accessible Error Announcement Sync (:user-invalid <-> aria-invalid)
-  // Follows modern-web-guidance: accessible-error-announcement
   const linkError = (el, shown) => {
     const errorId = el.dataset.error;
     if (!errorId) return;
