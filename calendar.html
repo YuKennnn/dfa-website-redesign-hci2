@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="description" content="Accessible DFA Passport Appointment Scheduling Calendar with full keyboard navigation, color-blind-safe icons, and an extendable 30-minute session timer.">
+  <title>Appointment Calendar | Department of Foreign Affairs Passport Portal</title>
+  <link rel="icon" type="image/png" href="assets/dfa-official-seal.png">
+  <link rel="stylesheet" href="styles/design-system.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Top Utility & Accessibility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <a href="https://www.gov.ph/" class="govph-badge" target="_blank" rel="noopener noreferrer">GOVPH</a>
+        <span class="pst-clock">Philippine Standard Time: <strong id="pst-clock-time">Thursday, November 26, 2026, 7:20 PM PHT</strong></span>
+      </div>
+      <div class="a11y-controls" role="group" aria-label="Accessibility display settings">
+        <span class="a11y-label">Text Size:</span>
+        <button type="button" class="a11y-btn" data-text-scale="sm" aria-pressed="false" aria-label="Smaller text size">A-</button>
+        <button type="button" class="a11y-btn" data-text-scale="md" aria-pressed="true" aria-label="Default text size">Default</button>
+        <button type="button" class="a11y-btn" data-text-scale="lg" aria-pressed="false" aria-label="Larger text size">A+</button>
+        <button type="button" class="a11y-btn" id="toggle-high-contrast" aria-pressed="false">High Contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consistent Agency Header -->
+  <header class="site-header">
+    <div class="container site-header__brand-row">
+      <a href="index.html" class="brand-link">
+        <img src="assets/dfa-official-seal.png" alt="Official Seal of the Department of Foreign Affairs, Republic of the Philippines" class="brand-seal" width="68" height="68" decoding="async" fetchpriority="high">
+        <span class="brand-text">
+          <span class="brand-text__republic">Republic of the Philippines</span>
+          <span class="brand-text__agency">Department of Foreign Affairs</span>
+          <span class="brand-text__sub">Office of Consular Affairs | Online Passport Appointment System</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="primary-nav-wrap">
+      <div class="container primary-nav-bar">
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Menu
+        </button>
+
+        <nav aria-label="Primary">
+          <ul id="primary-nav-list" class="primary-nav__list">
+            <li><a href="index.html" class="primary-nav__link">Home</a></li>
+            <li><a href="calendar.html" class="primary-nav__link" aria-current="page">Book Appointment</a></li>
+            <li><a href="payment.html" class="primary-nav__link">Payment Guide</a></li>
+            <li><a href="index.html#requirements-section" class="primary-nav__link">Requirements</a></li>
+            <li><a href="index.html#advisories-section" class="primary-nav__link">Advisories</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="nav-quick-cta" data-open-help>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Help and FAQ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 id="main-heading" tabindex="-1">Individual Appointment: Choose Site, Date, and Time</h1>
+      <p>Select a DFA Consular Office, pick an available date marked with a checkmark using either a mouse or keyboard Arrow keys, and choose your preferred time slot.</p>
+
+      <!-- Responsive 6-Step Progress Stepper (Retains Readable Text Labels at 200% Zoom) -->
+      <nav class="stepper-nav" aria-label="Booking progress">
+        <ol class="stepper-list">
+          <li class="stepper-item stepper-item--done">
+            <span class="stepper-num" aria-hidden="true">✓</span>
+            <span>1. Terms &amp; Site</span>
+          </li>
+          <li class="stepper-item stepper-item--active" aria-current="step">
+            <span class="stepper-num" aria-hidden="true">2</span>
+            <span>2. Date &amp; Time</span>
+          </li>
+          <li class="stepper-item">
+            <span class="stepper-num" aria-hidden="true">3</span>
+            <span>3. Personal Info</span>
+          </li>
+          <li class="stepper-item">
+            <span class="stepper-num" aria-hidden="true">4</span>
+            <span>4. Family Info</span>
+          </li>
+          <li class="stepper-item">
+            <span class="stepper-num" aria-hidden="true">5</span>
+            <span>5. Application</span>
+          </li>
+          <li class="stepper-item">
+            <span class="stepper-num" aria-hidden="true">6</span>
+            <span>6. Payment</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Extendable 30-Minute Session Timer (Fixes WCAG 2.2.1 & General User Control 3.95) -->
+      <div class="timer-bar" role="region" aria-label="Session timer">
+        <div class="timer-bar__left">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Your chosen slot is reserved for <span id="session-timer-display" class="timer-pill">29:45</span>. Need more time to complete the form?</span>
+        </div>
+        <button type="button" id="extend-timer-btn" class="btn btn--secondary">
+          Extend Time (+15 min)
+        </button>
+      </div>
+
+      <!-- Site Selection Card (Fixed Select Dropdown Arrow + Live Slot Count) -->
+      <section class="card section-block" aria-labelledby="site-select-heading">
+        <h2 id="site-select-heading">Step 1: Confirm Consular Office</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: end;">
+          <div class="field" style="margin-block-end: 0;">
+            <label for="booking-site-select">DFA Consular Office <span aria-hidden="true">*</span></label>
+            <select id="booking-site-select" name="site" required aria-describedby="site-office-details">
+              <option value="bacolod" selected>DFA Bacolod (Robinsons Bacolod) - 4 open dates in Dec 2026</option>
+              <option value="davao">DFA Davao (SM City Davao) - 5 open dates in Dec 2026</option>
+              <option value="aseana">DFA Manila (Aseana Business Park, Parañaque) - 3 open dates in Dec 2026</option>
+              <option value="cebu">DFA Cebu (Pacific Mall Mandaue) - 4 open dates in Dec 2026</option>
+            </select>
+            <span id="site-office-details" class="field__hint">Address: Level 3, Robinsons Place Bacolod, Lacson St., Mandalagan, Bacolod City | Hotline: (034) 441-2678</span>
+          </div>
+          <div class="alert-banner alert-banner--info" style="margin: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex:none;margin-block-start:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div>
+              <strong>Earliest Available Slot:</strong> <span id="earliest-date-label">Wednesday, December 9, 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 3-Column Booking Workspace: Calendar + Time Slots + Sticky Summary -->
+      <div class="booking-grid">
+        <!-- Column 1: Keyboard-Accessible & Color-Blind-Safe Calendar -->
+        <section class="card" aria-labelledby="calendar-section-heading">
+          <h2 id="calendar-section-heading">Step 2: Pick an Appointment Date</h2>
+
+          <div class="keyboard-hint-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex:none;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+            <span>Keyboard tip: Use <span class="kbd-chip">Arrow Keys</span> to move across dates and <span class="kbd-chip">Enter</span> to select.</span>
+          </div>
+
+          <!-- Enlarged High-Contrast Legend (Checkmark + Padlock + Selected + Focus) -->
+          <div class="calendar-legend" role="note" aria-label="Calendar date status legend">
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--open" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              Available (Checkmark)
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--full" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              </span>
+              Fully Booked (Padlock)
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--selected" aria-hidden="true">✓</span>
+              Selected Date
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch legend-swatch--focus" aria-hidden="true">10</span>
+              Keyboard Focus
+            </span>
+          </div>
+
+          <div class="cal-header">
+            <button type="button" id="cal-prev-month" class="cal-nav-btn" aria-label="Previous month">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+              Prev
+            </button>
+            <h3 id="cal-month-heading" class="cal-month-title" aria-live="polite">December 2026</h3>
+            <button type="button" id="cal-next-month" class="cal-nav-btn" aria-label="Next month">
+              Next
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <table class="cal-table" role="grid" aria-labelledby="cal-month-heading">
+            <caption class="visually-hidden">Passport appointment availability calendar. Use arrow keys to move between dates and Enter to select an available date.</caption>
+            <thead>
+              <tr>
+                <th scope="col" abbr="Sunday">Sun</th>
+                <th scope="col" abbr="Monday">Mon</th>
+                <th scope="col" abbr="Tuesday">Tue</th>
+                <th scope="col" abbr="Wednesday">Wed</th>
+                <th scope="col" abbr="Thursday">Thu</th>
+                <th scope="col" abbr="Friday">Fri</th>
+                <th scope="col" abbr="Saturday">Sat</th>
+              </tr>
+            </thead>
+            <tbody id="cal-grid-body">
+              <!-- Rendered dynamically by scripts/calendar.js with full keyboard roving tabindex -->
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Column 2: Accessible Time Slot Selection (Unique Radio IDs!) -->
+        <section class="card" aria-labelledby="time-section-heading">
+          <h2 id="time-section-heading">Step 3: Choose a Time Slot</h2>
+          <p id="time-date-context" style="font-weight: 700; color: var(--dfa-navy);">Showing slots for Wednesday, December 9, 2026</p>
+
+          <form id="booking-form" novalidate>
+            <fieldset class="slot-fieldset">
+              <legend class="visually-hidden">Available appointment time slots</legend>
+              <div id="time-slots-container" class="slot-list">
+                <!-- Rendered by scripts/calendar.js with unique IDs slot-0800..slot-1500 -->
+              </div>
+            </fieldset>
+
+            <div id="booking-error-box" class="alert-banner alert-banner--error" hidden style="margin-block-start: 1rem;" role="alert">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span id="booking-error-text">Please select an available date and time slot before continuing.</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Column 3: Sticky Booking Summary + User Control & Freedom Controls -->
+        <aside class="card summary-card" aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Booking Summary</h2>
+          <dl class="summary-dl">
+            <div>
+              <dt>Consular Office</dt>
+              <dd id="sum-site">DFA Bacolod (Robinsons Bacolod)</dd>
+            </div>
+            <div>
+              <dt>Selected Date</dt>
+              <dd id="sum-date">Wednesday, December 9, 2026</dd>
+            </div>
+            <div>
+              <dt>Selected Time</dt>
+              <dd id="sum-time">09:00 AM to 10:00 AM</dd>
+            </div>
+            <div>
+              <dt>Estimated Passport Fee</dt>
+              <dd>PHP 950.00 (Regular) or PHP 1,200.00 (Expedite)</dd>
+            </div>
+          </dl>
+
+          <div class="summary-actions">
+            <button type="submit" form="booking-form" class="btn btn--primary btn--lg">
+              Continue to Personal Info
+            </button>
+            <button type="button" id="reset-selection-btn" class="btn btn--ghost">
+              Reset Date &amp; Time
+            </button>
+            <a href="index.html" class="btn btn--secondary">Back to Homepage</a>
+          </div>
+
+          <p style="font-size: 0.85rem; color: var(--ink-secondary); margin-block: 1rem 0;">
+            Need payment partner details first? <a href="payment.html">Open Payment Guide</a>.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Native <dialog> for Session Extension Confirmation -->
+  <dialog id="timer-dialog" class="civic-dialog" closedby="any" aria-labelledby="timer-dialog-title">
+    <div class="dialog-head">
+      <h2 id="timer-dialog-title">Session Time Extended</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn">Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p>We added <strong>15 extra minutes</strong> to your reservation timer so you can review your appointment details comfortably without losing your progress.</p>
+      <form method="dialog">
+        <button type="submit" class="btn btn--primary">Return to Calendar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native <dialog> for Step 2 -> Step 3 Confirmation Preview -->
+  <dialog id="confirm-dialog" class="civic-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="dialog-head">
+      <h2 id="confirm-dialog-title">Appointment Slot Ready</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn">Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <p id="confirm-dialog-summary">Your slot selection has been validated and is ready for Personal Information entry.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+        <a href="payment.html" class="btn btn--primary">Preview Payment Guide</a>
+        <form method="dialog">
+          <button type="submit" class="btn btn--secondary">Edit Date or Time</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Department of Foreign Affairs</h2>
+          <p>Office of Consular Affairs<br>Aseana Business Park, Bradco Avenue corner Diosdado Macapagal Boulevard, Parañaque City, 1714 Metro Manila</p>
+          <p><strong>Appointment Hotline:</strong> <a href="tel:+63282343488">+632 8234 3488</a><br>
+             <strong>Email:</strong> <a href="mailto:passportconcerns@dfa.gov.ph">passportconcerns@dfa.gov.ph</a></p>
+        </div>
+        <nav aria-label="Footer sitemap">
+          <h2>Portal Sitemap</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html">Book Passport Appointment</a></li>
+            <li><a href="payment.html">Payment Information and Accredited Merchants</a></li>
+            <li><a href="#help" data-open-help>Help, FAQ, and Live Support</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Accessibility Support</h2>
+          <p>Persons with Disabilities (PWDs) and Senior Citizens may use the DFA Courtesy Lane at any Consular Office without needing an online booking.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright 2026 Department of Foreign Affairs, Office of Consular Affairs.</span>
+        <span>WCAG 2.1 Level AA Compliant Redesign Prototype.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Help Button & Dialog -->
+  <button type="button" class="floating-help-btn" data-open-help>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Need Help? FAQ &amp; Live Chat
+  </button>
+
+  <dialog id="help-dialog" class="civic-dialog" closedby="any" aria-labelledby="help-dialog-title">
+    <div class="dialog-head">
+      <h2 id="help-dialog-title">DFA Help Center, FAQs, and Live Chat</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn">Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <section class="faq-accordion" aria-label="Calendar help questions">
+        <details name="help-faq" open>
+          <summary>How do I select a date using only a keyboard?</summary>
+          <div class="faq-answer">Press Tab until a date inside the calendar shows the thick black-and-yellow border. Use the Left, Right, Up, and Down Arrow keys to move across days, and press Enter to pick an available date marked with a checkmark.</div>
+        </details>
+        <details name="help-faq">
+          <summary>What do the checkmark and padlock icons mean?</summary>
+          <div class="faq-answer">A green checkmark means slots are open on that date. A red padlock means all slots for that date are fully booked.</div>
+        </details>
+        <details name="help-faq">
+          <summary>Can I get more than 30 minutes to finish my booking?</summary>
+          <div class="faq-answer">Yes. Click the "Extend Time (+15 min)" button at the top of the page anytime to add 15 minutes to your reservation.</div>
+        </details>
+      </section>
+      <div class="chat-box">
+        <strong>Live Support Assistant (Demo)</strong>
+        <div id="help-chat-log" class="chat-log" role="log" aria-live="polite">
+          <div class="chat-msg chat-msg--bot">DFA Support: Need help finding an open slot or using the Courtesy Lane? Type your question below.</div>
+        </div>
+        <form id="help-chat-form" class="chat-form">
+          <label for="help-chat-input" class="visually-hidden">Type your support question</label>
+          <input type="text" id="help-chat-input" placeholder="Ask about slots, timer, or PWD lane..." autocomplete="off">
+          <button type="submit" class="btn btn--primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="scripts/shared.js"></script>
+  <script src="scripts/calendar.js"></script>
+</body>
+</html>

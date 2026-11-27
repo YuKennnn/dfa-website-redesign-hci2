@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="text-scale" content="scale">
+  <meta name="description" content="Official Department of Foreign Affairs (DFA) Philippines portal for passport appointment booking, requirements, payment guides, and consular advisories.">
+  <title>Home | Department of Foreign Affairs Passport Portal</title>
+  <link rel="icon" type="image/png" href="assets/dfa-official-seal.png">
+  <link rel="stylesheet" href="styles/design-system.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Top Utility & Accessibility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__left">
+        <a href="https://www.gov.ph/" class="govph-badge" target="_blank" rel="noopener noreferrer">GOVPH</a>
+        <span class="pst-clock">Philippine Standard Time: <strong id="pst-clock-time">Thursday, November 26, 2026, 7:20 PM PHT</strong></span>
+      </div>
+      <div class="a11y-controls" role="group" aria-label="Accessibility display settings">
+        <span class="a11y-label">Text Size:</span>
+        <button type="button" class="a11y-btn" data-text-scale="sm" aria-pressed="false" aria-label="Smaller text size">A-</button>
+        <button type="button" class="a11y-btn" data-text-scale="md" aria-pressed="true" aria-label="Default text size">Default</button>
+        <button type="button" class="a11y-btn" data-text-scale="lg" aria-pressed="false" aria-label="Larger text size">A+</button>
+        <button type="button" class="a11y-btn" id="toggle-high-contrast" aria-pressed="false">High Contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agency Masthead -->
+  <header class="site-header">
+    <div class="container site-header__brand-row">
+      <a href="index.html" class="brand-link">
+        <img src="assets/dfa-official-seal.png" alt="Official Seal of the Department of Foreign Affairs, Republic of the Philippines" class="brand-seal" width="68" height="68" decoding="async" fetchpriority="high">
+        <span class="brand-text">
+          <span class="brand-text__republic">Republic of the Philippines</span>
+          <span class="brand-text__agency">Department of Foreign Affairs</span>
+          <span class="brand-text__sub">Office of Consular Affairs | Online Passport Appointment System</span>
+        </span>
+      </a>
+
+      <search>
+        <form class="header-search" action="payment.html" method="get">
+          <div>
+            <label for="site-search">Search DFA services or guides</label>
+            <div class="header-search__input-row">
+              <input type="search" id="site-search" name="q" placeholder="Search fees or Davao" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <button type="submit" class="btn btn--accent">Search</button>
+            </div>
+          </div>
+        </form>
+      </search>
+    </div>
+
+    <!-- Clean Primary Navigation -->
+    <div class="primary-nav-wrap">
+      <div class="container primary-nav-bar">
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          Menu
+        </button>
+
+        <nav aria-label="Primary">
+          <ul id="primary-nav-list" class="primary-nav__list">
+            <li><a href="index.html" class="primary-nav__link" aria-current="page">Home</a></li>
+            <li><a href="calendar.html" class="primary-nav__link">Book Appointment</a></li>
+            <li><a href="payment.html" class="primary-nav__link">Payment Guide</a></li>
+            <li><a href="#requirements-section" class="primary-nav__link">Requirements</a></li>
+            <li><a href="#advisories-section" class="primary-nav__link">Advisories</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="nav-quick-cta" data-open-help>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Help and FAQ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Primary Hero: Makes "Book Appointment" Most Prominent + Plain-Language Reminders -->
+      <section class="hero-panel" aria-labelledby="main-heading">
+        <div>
+          <h1 id="main-heading" tabindex="-1">Book Your Philippine Passport Appointment Online</h1>
+          <p>Schedule a new passport application or renewal, check processing fees, and find accredited payment centers across the Philippines in one accessible portal.</p>
+          <div class="hero-actions">
+            <a href="calendar.html" class="btn btn--accent btn--lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Book Passport Appointment
+            </a>
+            <a href="payment.html" class="btn btn--secondary btn--lg">View Fees and Payment Guide</a>
+          </div>
+        </div>
+
+        <div class="hero-checklist">
+          <h2>Before You Start (Plain-Language Guide)</h2>
+          <ul>
+            <li><strong>Wait before buying flight tickets:</strong> Only purchase travel tickets after receiving your physical passport.</li>
+            <li><strong>Official fees only:</strong> Regular processing is PHP 950.00 and Expedite is PHP 1,200.00. Do not pay fixers.</li>
+            <li><strong>PWD and Senior Citizen Courtesy Lane:</strong> Persons with Disabilities (with valid PWD ID) and Senior Citizens may walk in without an online slot.</li>
+            <li><strong>Extendable 30-minute timer:</strong> You can extend your session time anytime if you need extra minutes to fill out the form.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Accessible Announcement Banner with Labeled Pause Button (Fixes WCAG 2.2.2) -->
+      <div class="advisory-bar" role="region" aria-label="Public announcements">
+        <p class="advisory-bar__text" id="advisory-banner-text">
+          <strong>Public Advisory (November 26, 2026):</strong> DFA Consular Offices in Davao, Bacolod, Cebu, and Parañaque have opened additional December 2026 slots. All services are accessible using keyboard navigation and screen readers.
+        </p>
+        <button type="button" class="btn btn--ghost" id="toggle-advisory-btn" aria-pressed="false" aria-label="Pause public announcements">
+          Pause Announcements
+        </button>
+      </div>
+
+      <!-- 4 Clear Core Passport Services -->
+      <section class="section-block" id="requirements-section" aria-labelledby="services-heading">
+        <div class="section-header">
+          <h2 id="services-heading">Core Passport and Consular Services</h2>
+          <span>All actions support keyboard Tab navigation</span>
+        </div>
+
+        <div class="services-grid">
+          <a href="calendar.html" class="service-card service-card--featured">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+            </span>
+            <h3 class="service-card__title">Schedule an Appointment</h3>
+            <p class="service-card__desc">Pick your preferred DFA Consular Office, open date, and time slot for individual or group applications.</p>
+            <span class="service-card__cta">Open Appointment Calendar</span>
+          </a>
+
+          <a href="payment.html" class="service-card">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </span>
+            <h3 class="service-card__title">Payment Guide and Fees</h3>
+            <p class="service-card__desc">See clear passport fee tables, 4-step payment instructions, and search over 730 accredited payment branches by city.</p>
+            <span class="service-card__cta">Go to Payment Information</span>
+          </a>
+
+          <a href="#help-section" class="service-card" data-open-help>
+            <span class="service-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            </span>
+            <h3 class="service-card__title">List of Requirements</h3>
+            <p class="service-card__desc">Check required identification documents for New Adult, Renewal, Minor, and Courtesy Lane applicants.</p>
+            <span class="service-card__cta">View Document Checklist</span>
+          </a>
+
+          <a href="calendar.html" class="service-card">
+            <span class="service-card__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </span>
+            <h3 class="service-card__title">Manage Existing Appointment</h3>
+            <p class="service-card__desc">Check booking status, resend your confirmation email, or cancel a confirmed schedule using your appointment code.</p>
+            <span class="service-card__cta">Manage Your Booking</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Unified Agency News + Labeled Site Finder + Accessible Seals -->
+      <section class="portal-two-col section-block" id="advisories-section" aria-labelledby="news-heading">
+        <div class="card">
+          <div class="section-header">
+            <h2 id="news-heading">Latest DFA Releases and Consular Advisories</h2>
+          </div>
+          <ul class="news-list">
+            <li class="news-item">
+              <div class="news-item__meta">November 25, 2026 | Press Release</div>
+              <h3 class="news-item__title">
+                <a href="calendar.html">Secretary of Foreign Affairs Highlights Whole-of-DFA Effort Behind ASEAN Hosting and Digital Services</a>
+              </h3>
+              <p>Secretary Ma. Theresa P. Lazaro recognized personnel across Regional Consular Offices for expanding online passport appointment accessibility and public support hotlines.</p>
+            </li>
+            <li class="news-item">
+              <div class="news-item__meta">November 22, 2026 | Consular Advisory</div>
+              <h3 class="news-item__title">
+                <a href="payment.html">Updated List of Accredited Over-the-Counter and Online Payment Partners for 2026</a>
+              </h3>
+              <p>Applicants may now verify authorized Maya and over-the-counter payment branches by city before completing passport booking payments.</p>
+            </li>
+            <li class="news-item">
+              <div class="news-item__meta">November 18, 2026 | Public Notice</div>
+              <h3 class="news-item__title">
+                <a href="#help-section" data-open-help>Priority Courtesy Lane Guidelines for Persons with Disabilities and Senior Citizens</a>
+              </h3>
+              <p>Eligible applicants under Republic Act 7277 (Magna Carta for Persons with Disabilities) receive priority processing at all Consular Offices nationwide.</p>
+            </li>
+          </ul>
+        </div>
+
+        <aside aria-label="Consular Office Finder and Official Seals">
+          <div class="card" style="margin-block-end: 1.25rem;">
+            <h2>Find a Consular Office</h2>
+            <p>Select your region and office to check available appointment slots directly.</p>
+            <form action="calendar.html" method="get">
+              <div class="field">
+                <label for="home-region">Region</label>
+                <select id="home-region" name="region">
+                  <option value="mindanao">Mindanao (Davao, Cagayan de Oro, General Santos)</option>
+                  <option value="visayas">Visayas (Bacolod, Cebu, Iloilo)</option>
+                  <option value="ncr">National Capital Region (Parañaque Aseana, Manila)</option>
+                  <option value="luzon">Luzon (Biñan, Pampanga, Baguio)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="home-office">Consular Office</label>
+                <select id="home-office" name="site">
+                  <option value="bacolod">DFA Bacolod (Robinsons Bacolod)</option>
+                  <option value="davao">DFA Davao (SM City Davao)</option>
+                  <option value="aseana">DFA Manila (Aseana Business Park, Parañaque)</option>
+                  <option value="cebu">DFA Cebu (Pacific Mall Mandaue)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--primary" style="inline-size: 100%;">Check Available Dates</button>
+            </form>
+          </div>
+
+          <div class="card" id="help-section">
+            <h2>Transparency and Public Trust</h2>
+            <p>Access official DFA transparency records, Freedom of Information (FOI) requests, and data privacy registration.</p>
+            <div class="seals-grid">
+              <a href="https://dfa.gov.ph/dfa-transparency/" class="seal-link" target="_blank" rel="noopener noreferrer">
+                <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#003366"/><circle cx="20" cy="20" r="10" fill="#ffdd00"/></svg>
+                <span>Transparency Seal</span>
+              </a>
+              <a href="https://www.foi.gov.ph/agencies/dfa/" class="seal-link" target="_blank" rel="noopener noreferrer">
+                <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="6" fill="#004c97"/><text x="20" y="25" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">FOI</text></svg>
+                <span>Freedom of Information</span>
+              </a>
+              <a href="https://dfa.gov.ph/npc-registration/" class="seal-link" target="_blank" rel="noopener noreferrer">
+                <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 10 V21 C34 29 27 35 20 37 C13 35 6 29 6 21 V10 Z" fill="#14532d"/><path d="M14 20 L18 24 L26 16" stroke="#ffffff" stroke-width="3" fill="none"/></svg>
+                <span>NPC Privacy Seal</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <!-- Consistent High-Contrast Footer (17.1:1 Contrast + Unified Official Address) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Department of Foreign Affairs</h2>
+          <p>Office of Consular Affairs<br>Aseana Business Park, Bradco Avenue corner Diosdado Macapagal Boulevard, Parañaque City, 1714 Metro Manila</p>
+          <p><strong>Appointment Hotline:</strong> <a href="tel:+63282343488">+632 8234 3488</a><br>
+             <strong>Consular Inquiries:</strong> <a href="tel:+63286519400">+632 8651 9400</a><br>
+             <strong>Email:</strong> <a href="mailto:passportconcerns@dfa.gov.ph">passportconcerns@dfa.gov.ph</a></p>
+        </div>
+
+        <nav aria-label="Footer sitemap">
+          <h2>Portal Sitemap</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="calendar.html">Book Passport Appointment</a></li>
+            <li><a href="payment.html">Payment Information and Accredited Merchants</a></li>
+            <li><a href="#requirements-section">Passport Requirements</a></li>
+            <li><a href="#help-section" data-open-help>Help, FAQ, and Live Support</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2>Republic of the Philippines</h2>
+          <ul>
+            <li><a href="https://www.gov.ph/" target="_blank" rel="noopener noreferrer">Official Gazette (GOVPH)</a></li>
+            <li><a href="https://www.foi.gov.ph/agencies/dfa/" target="_blank" rel="noopener noreferrer">Freedom of Information Portal</a></li>
+            <li><a href="https://dfa.gov.ph/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy and Citizen's Charter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright 2026 Department of Foreign Affairs, Office of Consular Affairs.</span>
+        <span>Designed for WCAG 2.1 Level AA and Philippine DICT Accessibility Standards.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom-Right Help Button (Fixes Survey Lowest Score: 1.90 Help & Documentation) -->
+  <button type="button" class="floating-help-btn" data-open-help>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Need Help? FAQ &amp; Live Chat
+  </button>
+
+  <!-- Native Modal <dialog> Help & Live Support Center -->
+  <dialog id="help-dialog" class="civic-dialog" closedby="any" aria-labelledby="help-dialog-title">
+    <div class="dialog-head">
+      <h2 id="help-dialog-title">DFA Help Center, FAQs, and Live Chat</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close-btn">Close</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <section class="faq-accordion" aria-label="Frequently asked questions">
+        <details name="help-faq" open>
+          <summary>How much is the Philippine passport fee?</summary>
+          <div class="faq-answer">Regular processing is <strong>PHP 950.00</strong> (10 to 12 working days). Expedite processing is <strong>PHP 1,200.00</strong> (5 to 7 working days). Payment centers may add a separate convenience fee of PHP 50.00.</div>
+        </details>
+        <details name="help-faq">
+          <summary>Do Persons with Disabilities (PWDs) or Senior Citizens need an online appointment?</summary>
+          <div class="faq-answer">No. Eligible PWDs (with valid PWD ID), Senior Citizens, pregnant applicants, and children aged 7 and below may use the DFA Courtesy Lane directly at any Consular Office.</div>
+        </details>
+        <details name="help-faq">
+          <summary>How can I pick a date on the calendar using only my keyboard?</summary>
+          <div class="faq-answer">Press Tab to enter the Appointment Calendar, use the Arrow keys to move between dates, and press Enter or Space to select an available date marked with a checkmark.</div>
+        </details>
+        <details name="help-faq">
+          <summary>What if I did not receive my confirmation email after paying?</summary>
+          <div class="faq-answer">Check your Spam folder first. If it is missing after 24 hours, email <a href="mailto:passportconcerns@dfa.gov.ph">passportconcerns@dfa.gov.ph</a> or call <a href="tel:+63282343488">+632 8234 3488</a> with your payment receipt.</div>
+        </details>
+      </section>
+
+      <div class="chat-box">
+        <strong>Live Support Assistant (Demo)</strong>
+        <div id="help-chat-log" class="chat-log" role="log" aria-live="polite">
+          <div class="chat-msg chat-msg--bot">DFA Support: Hello! Ask me about passport fees, PWD Courtesy Lane, or how to book a slot.</div>
+        </div>
+        <form id="help-chat-form" class="chat-form">
+          <label for="help-chat-input" class="visually-hidden">Type your support question</label>
+          <input type="text" id="help-chat-input" placeholder="Ask about fees, PWD lane, or slots..." autocomplete="off">
+          <button type="submit" class="btn btn--primary">Send</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="scripts/shared.js"></script>
+  <script>
+    // Accessible Advisory Banner Toggle (No auto-playing motion unless user wants it)
+    (() => {
+      const messages = [
+        "Public Advisory (November 26, 2026): DFA Consular Offices in Davao, Bacolod, Cebu, and Parañaque have opened additional December 2026 slots. All services support keyboard navigation and screen readers.",
+        "Payment Reminder: Always check the Payment Guide page before booking. Regular processing is PHP 950.00 and Expedite is PHP 1,200.00.",
+        "Courtesy Lane Notice: Persons with Disabilities (with valid PWD ID) and Senior Citizens are prioritized without needing an online appointment."
+      ];
+      let idx = 0;
+      let paused = false;
+      const textEl = document.getElementById("advisory-banner-text");
+      const btn = document.getElementById("toggle-advisory-btn");
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        paused = true;
+        if (btn) {
+          btn.setAttribute("aria-pressed", "true");
+          btn.textContent = "Play Announcements";
+          btn.setAttribute("aria-label", "Play public announcements");
+        }
+      }
+      setInterval(() => {
+        if (paused || !textEl) return;
+        idx = (idx + 1) % messages.length;
+        textEl.innerHTML = `<strong>${messages[idx].split(":")[0]}:</strong>${messages[idx].slice(messages[idx].indexOf(":") + 1)}`;
+      }, 9000);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          paused = !paused;
+          btn.setAttribute("aria-pressed", String(paused));
+          btn.textContent = paused ? "Play Announcements" : "Pause Announcements";
+          btn.setAttribute("aria-label", paused ? "Play public announcements" : "Pause public announcements");
+          window.dfaAnnounce(paused ? "Public announcements paused" : "Public announcements playing");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
