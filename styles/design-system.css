@@ -1740,24 +1740,14 @@ a:hover {
   color: var(--ink-secondary);
 }
 
-/* Responsive Semantic Tables (modern-web-guidance: responsive-table) */
+/* Responsive Semantic Tables (Non-scrolling container with card stacking below 680px) */
 .table-wrapper {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  overscroll-behavior-y: auto;
+  overflow: clip;
   max-inline-size: 100%;
   border: 2px solid var(--border-control);
   border-radius: var(--radius-md);
   background-color: #ffffff;
   container-type: inline-size;
-}
-
-@media (max-width: 40rem) {
-  .table-wrapper {
-    /* On narrow screens, tables stack vertically into full-width cards and never scroll horizontally.
-       overflow: clip preserves rounded corners without creating a scroll container that could trap touch scrolling. */
-    overflow: clip;
-  }
 }
 
 .data-table {
@@ -1796,6 +1786,7 @@ a:hover {
   padding: 0.85rem 1rem;
   border-block-end: 1px solid var(--border-card);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .data-table tbody th {
@@ -1830,7 +1821,7 @@ a:hover {
 }
 
 /* Container-Query Stacked Table for Narrow / 200% Zoom Reflow (Applies to BOTH Fee & Merchants Tables) */
-@container (width < 580px) {
+@container (width < 680px) {
   .data-table,
   .data-table caption,
   .data-table thead,
